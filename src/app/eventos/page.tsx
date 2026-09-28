@@ -12,7 +12,7 @@ const destaque = {
   horario: "8h",
   local: "Instagram @atrivmufms",
   type: "Lançamento",
-  link: "https://www.instagram.com/p/DYNOIe0kTtE/",
+  link: "https://www.instagram.com/p/DYri-rap08e/",
 };
 
 const events = [
@@ -29,7 +29,7 @@ const events = [
     desc: "O ATRIVM/UFMS apresenta seu novo site institucional como espaço de divulgação científica, reunindo projetos, acervo, eventos, publicações e parcerias em Arqueologia, História Antiga, Numismática e Humanidades Digitais.",
     date: "20 mai. 2026 · 10h",
     type: "Lançamento",
-    status: "Em breve",
+    status: "Realizado",
     link: "https://visite.museus.gov.br/24a-semana-nacional-de-museus/lancamento-do-novo-site-do-atrivm-ufms/",
   },
   {
@@ -37,16 +37,16 @@ const events = [
     desc: "Exposição que utiliza moedas e cédulas como fontes históricas e culturais para explorar a história econômica, o patrimônio e a memória social — do escambo aos pagamentos digitais. FACH/UFMS, Corredor Central.",
     date: "18 e 19 mai. 2026 · 19h–20h30",
     type: "Exposição",
-    status: "Em breve",
-    link: "https://visite.museus.gov.br/24a-semana-nacional-de-museus/um-dia-no-museu-do-escambo-ao-pix/",
+    status: "Realizado",
+    link: "https://www.instagram.com/p/DYsIvyhESKi/",
   },
   {
     title: "Atividade Educacional: a Numismática na Sala de Aula",
     desc: "Atividade para estudantes do Ensino Fundamental utilizando moedas e cédulas como fontes históricas para explorar economia, patrimônio e memória social. FACH/UFMS, Sala 1.",
     date: "18 e 19 mai. 2026 · 8h–11h",
     type: "Atividade",
-    status: "Em breve",
-    link: "https://visite.museus.gov.br/24a-semana-nacional-de-museus/um-dia-no-museu-do-escambo-ao-pix-a-numismatica-na-sala-de-aula/",
+    status: "Realizado",
+    link: "https://www.instagram.com/p/DYj2zPHET-P/",
   },
   {
     title: "Ciência nas Escolas 2026 — Vem pra UFMS",

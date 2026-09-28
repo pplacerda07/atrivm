@@ -43,7 +43,7 @@ const newsItems = [
     placeholderIcon: "🪙",
     placeholderLabel: "EP. 6",
     placeholderBg: "linear-gradient(135deg, #0d3b5e 0%, #007b7b 100%)",
-    link: "https://www.instagram.com/p/DYNOIe0kTtE/",
+    link: "https://www.instagram.com/p/DYri-rap08e/",
   },
   {
     title: "Lançamento do Novo Site do ATRIVM / UFMS",
@@ -65,7 +65,7 @@ const newsItems = [
     placeholderIcon: "🏛️",
     placeholderLabel: null,
     placeholderBg: "linear-gradient(135deg, #1a6b8a 0%, #0d4f68 100%)",
-    link: "https://visite.museus.gov.br/24a-semana-nacional-de-museus/um-dia-no-museu-do-escambo-ao-pix/",
+    link: "https://www.instagram.com/p/DYsIvyhESKi/",
   },
 ];
 
