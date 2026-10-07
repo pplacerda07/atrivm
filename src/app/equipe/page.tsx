@@ -46,7 +46,6 @@ const graduandos = [
   "Alexandre Souza (UFMS/FACH)",
   "Anna Barbosa (UFMS/FACH)",
   "Eduardo Tomazini de Andrade João (UFMS/FACH)",
-  "Gilson Silveira (UFMS/FACH)",
   "Henrique Borge Figueiró (UFMS/FACH)",
   "Natália Varone (UFMS/FACH)",
   "Nelson Patelli (UFMS/FACH)",
