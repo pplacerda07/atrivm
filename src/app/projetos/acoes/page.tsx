@@ -1,27 +1,319 @@
 import type { Metadata } from "next";
+import { registrosDoc, type Grupo, type Registro } from "./projetos";
+import { registrosSite } from "./historico";
 
 export const metadata: Metadata = {
-  title: "Ações",
-  description: "Projetos do ATRIVM e ações concluídas entre os anos de 2021 a 2024.",
+  title: "Projetos e Ações",
+  description:
+    "Projetos de pesquisa, ensino e extensão coordenados no laboratório ATRIVM/UFMS, com situação, equipe, fomento e protocolo.",
 };
+
+const registros: Registro[] = [...registrosDoc, ...registrosSite];
+
+// A faixa de anos sai dos proprios dados. A versao anterior da pagina trazia
+// "2021 a 2024" escrito a mao e ja estava errada havia dois anos.
+const anos = registros
+  .flatMap((r) => (r.periodo.match(/\b(19|20)\d{2}\b/g) ?? []).map(Number))
+  .filter((a) => a >= 2000 && a <= 2100);
+const anoMin = Math.min(...anos);
+const anoMax = Math.max(...anos);
+
+const anoFinal = (r: Registro) => {
+  const encontrados = (r.periodo.match(/\b(19|20)\d{2}\b/g) ?? []).map(Number);
+  return encontrados.length ? Math.max(...encontrados) : 0;
+};
+
+const GRUPOS: { chave: Grupo; titulo: string; desc: string }[] = [
+  {
+    chave: "pesquisa-extensao",
+    titulo: "Projetos de Pesquisa e Extensão",
+    desc: "Projetos plurianuais que abrigam as bolsas e as ações do laboratório.",
+  },
+  {
+    chave: "bolsas",
+    titulo: "Bolsas e Programas Institucionais",
+    desc: "PIBIC, PIBIC-EM, PIBITI, PIBEXT, monitoria e bolsas de extensão.",
+  },
+  {
+    chave: "eventos-cursos",
+    titulo: "Eventos, Cursos e Ações de Ensino",
+    desc: "Encontros, cursos de extensão, projetos de ensino e programas institucionais.",
+  },
+  {
+    chave: "premios",
+    titulo: "Prêmios, Certificações e Publicações",
+    desc: "Reconhecimentos e produções derivadas dos projetos.",
+  },
+];
+
+const corTipo: Record<string, string> = {
+  Pesquisa: "var(--color-primary)",
+  Extensão: "#2d6a4f",
+  PIBIC: "#1a6b8a",
+  "PIBIC-EM": "#5a3e7a",
+  PIBITI: "#0d6b6b",
+  PIBEXT: "#b7770d",
+  PIVIC: "#6b7280",
+  Monitoria: "#7a3e5a",
+  Ensino: "#b7770d",
+  Evento: "var(--color-gold)",
+  Curso: "#2d6a4f",
+  Programa: "#5a3e7a",
+  Certificação: "#c0392b",
+  Publicação: "#1a6b8a",
+  Prêmio: "#c0392b",
+};
+
+const agencias = [...new Set(registros.flatMap((r) => r.agencias))].sort();
+const vigentes = registros.filter((r) => r.situacao === "andamento").length;
+const comBolsista = registros.filter((r) => r.bolsistas.length > 0 || r.bolsistasEM > 0).length;
+
+const rotuloEstilo = {
+  fontSize: "0.68rem",
+  fontWeight: 700,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase" as const,
+  fontFamily: "var(--font-sans)",
+  padding: "0.15rem 0.55rem",
+};
+
+function Cartao({ r }: { r: Registro }) {
+  const temDetalhe =
+    r.fomento || r.equipe.length > 0 || r.parcerias.length > 0 || r.links.length > 0 || r.extras.length > 0 || r.vinculadoA;
+
+  return (
+    <div
+      id={r.protocolo ?? r.id}
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 130px) minmax(0, 1fr)",
+        gap: "1.5rem",
+        borderBottom: "1px solid var(--color-border)",
+        padding: "1.5rem 0",
+        alignItems: "start",
+      }}
+    >
+      <div>
+        <div
+          style={{
+            ...rotuloEstilo,
+            background: corTipo[r.tipo] ?? "var(--color-primary)",
+            color: "var(--color-white)",
+            textAlign: "center",
+            marginBottom: "0.4rem",
+          }}
+        >
+          {r.tipo}
+        </div>
+        <p style={{ fontSize: "0.78rem", color: "var(--color-text-muted)", lineHeight: 1.4 }}>{r.periodo}</p>
+      </div>
+
+      <div style={{ minWidth: 0 }}>
+        <div style={{ display: "flex", gap: "0.5rem", alignItems: "baseline", flexWrap: "wrap", marginBottom: "0.4rem" }}>
+          <h3
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontSize: "1.02rem",
+              color: "var(--color-primary)",
+              lineHeight: 1.35,
+            }}
+          >
+            {r.titulo}
+          </h3>
+          <span
+            style={{
+              ...rotuloEstilo,
+              color: r.situacao === "andamento" ? "#c0392b" : "var(--color-text-muted)",
+              border: `1px solid ${r.situacao === "andamento" ? "#c0392b" : "var(--color-border)"}`,
+            }}
+          >
+            {r.situacaoTexto}
+          </span>
+        </div>
+
+        <p style={{ fontSize: "0.82rem", color: "var(--color-text-muted)", lineHeight: 1.7, marginBottom: temDetalhe ? "0.5rem" : 0 }}>
+          {r.protocolo && (
+            <>
+              <strong>Protocolo:</strong> <code style={{ fontSize: "0.8rem" }}>{r.protocolo}</code>
+            </>
+          )}
+          {r.agencias.length > 0 && (
+            <>
+              {r.protocolo && " · "}
+              <strong>Fomento:</strong> {r.agencias.join(", ")}
+              {r.valor && ` — ${r.valor}`}
+            </>
+          )}
+          {r.bolsistas.length > 0 && (
+            <>
+              {" · "}
+              <strong>{r.bolsistas.length > 1 ? "Bolsistas" : "Bolsista"}:</strong> {r.bolsistas.join("; ")}
+            </>
+          )}
+          {r.bolsistasEM > 0 && (
+            <>
+              {" · "}
+              {r.bolsistasEM} {r.bolsistasEM > 1 ? "bolsistas" : "bolsista"} do Ensino Médio
+            </>
+          )}
+        </p>
+
+        {temDetalhe && (
+          <details>
+            <summary
+              style={{
+                fontSize: "0.78rem",
+                fontWeight: 700,
+                color: "var(--color-gold)",
+                fontFamily: "var(--font-sans)",
+                cursor: "pointer",
+                textTransform: "uppercase",
+                letterSpacing: "0.05em",
+              }}
+            >
+              Detalhes
+            </summary>
+            <div style={{ fontSize: "0.82rem", color: "var(--color-text-muted)", lineHeight: 1.75, paddingTop: "0.5rem" }}>
+              {r.coordenacao && (
+                <p>
+                  <strong>Coordenação:</strong> {r.coordenacao}
+                </p>
+              )}
+              {r.vinculadoA && (
+                <p>
+                  <strong>Projeto vinculado:</strong> {r.vinculadoA}
+                </p>
+              )}
+              {r.fomento && (
+                <p>
+                  <strong>Fomento:</strong> {r.fomento}
+                </p>
+              )}
+              {r.equipe.length > 0 && (
+                <p>
+                  <strong>Equipe:</strong> {r.equipe.join("; ")}
+                </p>
+              )}
+              {r.parcerias.length > 0 && (
+                <p>
+                  <strong>Parcerias:</strong> {r.parcerias.join("; ")}
+                </p>
+              )}
+              {r.extras.map((e) => (
+                <p key={e.label}>
+                  <strong>{e.label}:</strong> {e.valor}
+                </p>
+              ))}
+              {r.links.length > 0 && (
+                <p style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "0.25rem" }}>
+                  {r.links.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "var(--color-gold)", textDecoration: "underline", fontWeight: 600 }}
+                    >
+                      {l.label} →
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
+          </details>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function AcoesPage() {
   return (
     <>
       <div className="page-hero">
         <div className="container">
-          <p className="tag" style={{ color: "var(--color-gold-light)" }}>Histórico</p>
-          <h1>Projetos do ATRIVM</h1>
+          <p className="tag" style={{ color: "var(--color-gold-light)" }}>Prestação de contas</p>
+          <h1>Projetos e Ações do ATRIVM</h1>
           <div className="divider" />
-          <p>Projetos concluídos entre os anos de 2021 a 2024</p>
+          <p>
+            Projetos de pesquisa, ensino e extensão coordenados no laboratório entre {anoMin} e {anoMax}.
+          </p>
         </div>
       </div>
 
       <section className="section">
         <div className="container">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+              gap: "1.5rem",
+              marginBottom: "3rem",
+            }}
+          >
+            {[
+              ["Registros", String(registros.length)],
+              ["Em andamento", String(vigentes)],
+              ["Com bolsista", String(comBolsista)],
+              ["Agências de fomento", agencias.join(" · ")],
+            ].map(([rotulo, valor]) => (
+              <div key={rotulo} className="card" style={{ padding: "1.25rem" }}>
+                <p
+                  style={{
+                    fontSize: "0.7rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    color: "var(--color-text-muted)",
+                    fontFamily: "var(--font-sans)",
+                    marginBottom: "0.35rem",
+                  }}
+                >
+                  {rotulo}
+                </p>
+                <p style={{ fontFamily: "var(--font-serif)", fontSize: "1.3rem", color: "var(--color-primary)", lineHeight: 1.3 }}>
+                  {valor}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: 1.8, maxWidth: "720px" }}>
+            Salvo indicação em contrário, a coordenação é do Prof. Dr. Carlos Eduardo da Costa Campos
+            (FACH/UFMS). Cada registro traz o protocolo institucional e o link para o Boletim Oficial
+            da UFMS ou para o edital de fomento correspondente.
+          </p>
+        </div>
+      </section>
+
+      {GRUPOS.map((g, i) => {
+        const doGrupo = registros
+          .filter((r) => r.grupo === g.chave)
+          .sort((a, b) => anoFinal(b) - anoFinal(a));
+        if (doGrupo.length === 0) return null;
+        return (
+          <section key={g.chave} className={i % 2 === 0 ? "section-alt" : "section"}>
+            <div className="container">
+              <h2 className="section-title">{g.titulo}</h2>
+              <div className="divider" />
+              <p style={{ fontSize: "0.95rem", color: "var(--color-text-muted)", marginBottom: "1.5rem" }}>
+                {g.desc} <strong>{doGrupo.length}</strong> {doGrupo.length === 1 ? "registro" : "registros"}.
+              </p>
+              <div>
+                {doGrupo.map((r) => (
+                  <Cartao key={r.id} r={r} />
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      <section className="section">
+        <div className="container">
           <h2 className="section-title">Acordos de Cooperação Técnica</h2>
           <div className="divider" />
-          
+
           <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "2rem" }}>
             <div>
               <h3 style={{ fontFamily: "var(--font-serif)", color: "var(--color-primary)", marginBottom: "1rem" }}>Nacionais</h3>
@@ -73,18 +365,22 @@ export default function AcoesPage() {
 
       <section className="section-alt">
         <div className="container">
-          <h2 className="section-title">Fomentos e Bolsas</h2>
+          <h2 className="section-title">Bolsa de Produtividade, Estágios e Pós-Doutorado</h2>
           <div className="divider" />
-          
+
           <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "2rem" }}>
             <div>
-              <h3 style={{ fontFamily: "var(--font-serif)", color: "var(--color-primary)", marginBottom: "1rem" }}>Bolsa de Produtividade CNPQ – PQ2</h3>
+              <h3 style={{ fontFamily: "var(--font-serif)", color: "var(--color-primary)", marginBottom: "1rem" }}>Bolsa de Produtividade CNPq – PQ-2 (ciclo 2023/2026)</h3>
               <div className="card">
                 <p style={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "0.5rem" }}>• Popularização da ciência numismática romana através do Museu Histórico Nacional – RJ</p>
                 <p style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
                   <strong>Processo:</strong> 304732/2022-2 | <strong>Chamada:</strong> PQ – 2022 | <strong>Valor Total:</strong> R$ 39.600,00<br/>
                   <strong>Bolsista:</strong> Prof. Dr. Carlos Eduardo da Costa Campos (2023/2026)<br/>
                   <strong>Situação:</strong> Em andamento
+                </p>
+                <p style={{ fontSize: "0.82rem", color: "var(--color-text-muted)", lineHeight: "1.6", marginTop: "0.5rem", fontStyle: "italic" }}>
+                  Ciclo anterior ao PQ-2 2026/2029 (protocolo YTGRE.171225), listado acima em Projetos de Pesquisa.
+                  São concessões distintas, apesar do valor total coincidente.
                 </p>
               </div>
             </div>
@@ -127,165 +423,12 @@ export default function AcoesPage() {
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Projetos de Pesquisa</h2>
-          <div className="divider" />
-          
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-            <div className="card" style={{ borderLeft: "4px solid var(--color-gold)" }}>
-              <p style={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "0.5rem" }}>• As moedas Júlio-Claudianas do Museu Histórico Nacional: catalogação e descrição visando a popularização científica do patrimônio numismático através das bases de dados</p>
-              <p style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> NL1K0.250522<br/>
-                <strong>Período:</strong> 30/06/2022 a 30/06/2027<br/>
-                <strong>Coordenador:</strong> Prof. Dr. Carlos Eduardo da Costa Campos<br/>
-                <strong>Situação:</strong> Em andamento<br/>
-                <strong>Fomento:</strong> CNPQ<br/>
-                <a href="https://boletimoficial.ufms.br/bse/publicacao?id=457852" target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-gold)", textDecoration: "underline" }}>Link para o edital</a>
-              </p>
-            </div>
-            
-            <div className="card" style={{ borderLeft: "4px solid var(--color-gold)" }}>
-              <p style={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "0.5rem" }}>• Pesquisa e Ensino sobre Antiguidade: estudos de arqueologia-histórica sobre as práticas mágicas latinas (século I AEC - V EC)</p>
-              <p style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> HT0QN.310321<br/>
-                <strong>Período:</strong> 16/04/2021 a 01/04/2026<br/>
-                <strong>Coordenador:</strong> Prof. Dr. Carlos Eduardo da Costa Campos<br/>
-                <strong>Situação:</strong> Em andamento<br/>
-                <strong>Fomentos:</strong> PIBIC-UFMS, PIBIC-CNPQ
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-alt">
-        <div className="container">
-          <h2 className="section-title">Iniciação Científica (CNPQ / FUNDECT / UFMS)</h2>
-          <div className="divider" />
-          
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.5rem" }}>
-            <div className="card">
-              <p style={{ fontWeight: "bold", fontSize: "0.95rem", color: "var(--color-text)", marginBottom: "0.5rem" }}>Repertório temático e tradução das defixiones da Península Ibérica</p>
-              <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> VT2D5.140621<br/>
-                <strong>Período:</strong> 2021 a 2022 | <strong>Situação:</strong> Finalizado<br/>
-                <strong>Discente:</strong> Leonardo Arguello Alves | <strong>Fomento:</strong> CNPQ
-              </p>
-            </div>
-
-            <div className="card">
-              <p style={{ fontWeight: "bold", fontSize: "0.95rem", color: "var(--color-text)", marginBottom: "0.5rem" }}>Repertório temático e tradução das defixiones da Gália Romana</p>
-              <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> 7VMMA.060622<br/>
-                <strong>Período:</strong> 2022 a 2023 | <strong>Situação:</strong> Finalizado<br/>
-                <strong>Discente:</strong> Leonardo Arguello Alves | <strong>Fomento:</strong> UFMS
-              </p>
-            </div>
-
-            <div className="card">
-              <p style={{ fontWeight: "bold", fontSize: "0.95rem", color: "var(--color-text)", marginBottom: "0.5rem" }}>Deuses e Heróis nas Moedas Augustanas do MHN</p>
-              <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> 334OT.270622<br/>
-                <strong>Período:</strong> 2022 a 2023 | <strong>Situação:</strong> Finalizado<br/>
-                <strong>Discente:</strong> Luis Miguel Pereira Lacerda | <strong>Fomento:</strong> CNPQ
-              </p>
-            </div>
-
-            <div className="card">
-              <p style={{ fontWeight: "bold", fontSize: "0.95rem", color: "var(--color-text)", marginBottom: "0.5rem" }}>Análise numismática das cunhagens sobre a deusa Hécate</p>
-              <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> NBRAD.280523<br/>
-                <strong>Período:</strong> 2023 a 2024 | <strong>Situação:</strong> Em andamento<br/>
-                <strong>Discente:</strong> Germano Torres Neto | <strong>Fomento:</strong> UFMS
-              </p>
-            </div>
-
-            <div className="card">
-              <p style={{ fontWeight: "bold", fontSize: "0.95rem", color: "var(--color-text)", marginBottom: "0.5rem" }}>Reconstrução 3D do sítio romano de Miróbriga</p>
-              <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> 1MKL4.260523<br/>
-                <strong>Período:</strong> 2023 a 2024 | <strong>Situação:</strong> Em andamento<br/>
-                <strong>Discente:</strong> Miguel Angelo Oliveira de Almeida | <strong>Fomento:</strong> CNPq
-              </p>
-            </div>
-
-            <div className="card">
-              <p style={{ fontWeight: "bold", fontSize: "0.95rem", color: "var(--color-text)", marginBottom: "0.5rem" }}>As moedas do Imperador Tibério no MHN</p>
-              <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> ERB6C.260523<br/>
-                <strong>Período:</strong> 2023 a 2024 | <strong>Situação:</strong> Em andamento<br/>
-                <strong>Discente:</strong> João Guilherme Vieira Poiati | <strong>Fomento:</strong> FUNDECT - MS
-              </p>
-            </div>
-            
-            <div className="card">
-              <p style={{ fontWeight: "bold", fontSize: "0.95rem", color: "var(--color-text)", marginBottom: "0.5rem" }}>A paisagem fúnebre-religiosa e o processo de interação cultural no Império Romano (Voluntário)</p>
-              <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-                <strong>Protocolo:</strong> WP7EA.280722<br/>
-                <strong>Período:</strong> 2022 a 2023 | <strong>Situação:</strong> Finalizado<br/>
-                <strong>Discente:</strong> João Pedro Nantes Carvalho
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">Bolsas de Extensão e Projetos de Ensino/Extensão</h2>
-          <div className="divider" />
-          
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "1.5rem" }}>
-            <div className="card">
-              <p style={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "0.5rem" }}>Bolsistas de Extensão (2022)</p>
-              <ul style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: "1.6", marginLeft: "1.5rem" }}>
-                <li><strong>1NYX8.060322:</strong> Descrição de artefatos Pré-Históricos (João Guilherme Vieira Poiati)</li>
-                <li><strong>VZV4E.060322:</strong> Catalogação de artefatos Pré-Históricos (Julia Roberta Melo Ribeiro)</li>
-                <li><strong>WHPWS.080422:</strong> Catalogação e organização do acervo do IHG-MS (Lara Karinina Viana de Almeida)</li>
-                <li><strong>72OQR.110422:</strong> Descrição de Acervo Histórico do IHG-MS (Vinícius Mancini Alves)</li>
-              </ul>
-            </div>
-            
-            <div className="card">
-              <p style={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "0.5rem" }}>Projetos de Ensino</p>
-              <ul style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: "1.6", marginLeft: "1.5rem" }}>
-                <li><strong>HMEZM.150224:</strong> Um dia no Museu (Parte VI) - 2024 (Em andamento)</li>
-                <li><strong>7KNGE.280323:</strong> Um dia no Museu (Parte V) (Finalizado)</li>
-                <li><strong>FBORT.100621:</strong> Estudos Interdisciplinares (Parte III) - 2021 (Finalizado)</li>
-              </ul>
-            </div>
-            
-            <div className="card">
-              <p style={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "0.5rem" }}>Projetos de Extensão</p>
-              <ul style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: "1.6", marginLeft: "1.5rem" }}>
-                <li><strong>53U9O.150224:</strong> Os Ludi: jogando nas escolas e aprendendo história (Em andamento)</li>
-                <li><strong>CIXJ4.150224:</strong> Lectio: produção de materiais didáticos (Em andamento)</li>
-                <li><strong>ZSVE5.150224:</strong> Imago: animações para divulgação científica (Em andamento)</li>
-                <li><strong>APAGT.150224:</strong> ATRIVM NO AR (Em andamento)</li>
-                <li><strong>SF1K3.130323:</strong> Sítio Escola de Arqueologia (Finalizado)</li>
-                <li><strong>K9HW1.031123:</strong> IV Encontro Nacional do ATRIVM UFMS (Finalizado)</li>
-                <li><strong>EDABY.050421:</strong> Práticas de Ensino e Pesquisa no Museu de Arqueologia (Finalizado)</li>
-                <li><strong>DJDRA.020622:</strong> Programa de Popularização da Ciência Arqueológica (Em andamento)</li>
-                <li><strong>404519/2022-9:</strong> Um dia no museu (Fomento SNCT 2022 - Finalizado)</li>
-                <li><strong>LTV23.151221:</strong> Ensino de Ciências Arqueológicas e Históricas (Finalizado)</li>
-              </ul>
-            </div>
-
-            <div className="card">
-              <p style={{ fontWeight: "bold", color: "var(--color-text)", marginBottom: "0.5rem" }}>Vem Pra UFMS (2022)</p>
-              <ul style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", lineHeight: "1.6", marginLeft: "1.5rem" }}>
-                <li><strong>FAUD3.260422:</strong> Vem pra Arqueologia e Pré-História de Mato Grosso do Sul (Finalizado)</li>
-                <li>Um dia no Museu: Divulgação Científica nas Escolas de Mato Grosso do Sul (Finalizado)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-alt">
-        <div className="container">
           <h2 className="section-title">Projetos Concluídos (2018 - 2021)</h2>
           <div className="divider" />
-          
+          <p style={{ fontSize: "0.95rem", color: "var(--color-text-muted)", marginBottom: "1.5rem" }}>
+            Registros anteriores à adoção do protocolo institucional atual.
+          </p>
+
           <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "1rem" }}>
             {[
               "Catalogação de artefatos Pré-Históricos (Bolsa de Extensão 2021 - Clara Alice Nepomuceno)",

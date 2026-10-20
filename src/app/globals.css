@@ -257,3 +257,15 @@ button {
     gap: 1.5rem !important;
   }
 }
+
+/* A pagina de projetos usa <details> para nao virar um paredao na tela.
+   Em papel/PDF isso esconderia justamente o que a prestacao de contas
+   precisa mostrar: processo, edital e valor integral. */
+@media print {
+  details > summary {
+    display: none;
+  }
+  details > *:not(summary) {
+    display: block !important;
+  }
+}

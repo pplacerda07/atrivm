@@ -48,8 +48,8 @@ const projects = [
 const researchProjects = [
   { title: "Moedas Júlio-Claudianas do MHN", period: "2022-2027", fund: "CNPq" },
   { title: "Práticas mágicas latinas (defixiones)", period: "2021-2026", fund: "CNPq / UFMS" },
-  { title: "Análise numismática de Hécate", period: "Em andamento", fund: "UFMS" },
-  { title: "Reconstrução 3D de Miróbriga", period: "Em andamento", fund: "UFMS" },
+  { title: "Análise numismática de Hécate", period: "2023-2024", fund: "UFMS" },
+  { title: "Reconstrução 3D de Miróbriga", period: "2023-2024", fund: "CNPq" },
 ];
 
 export default function ProjetosPage() {
