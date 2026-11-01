@@ -89,12 +89,13 @@ const registros = doc.map((r, i) => {
   const protocolo = c['Protocolo'] || null;
   const fomento = c['Fomento'] || null;
 
-  // Bolsistas de Ensino Medio sao menores de idade: guardamos so a contagem.
-  // Os nomes estao no .docx do coordenador e so entram aqui com autorizacao dele.
-  const nomesEM = [
-    ...listar(c['Bolsista do Ensino Médio']),
-    ...listar(c['Bolsistas do Ensino Médio (CNPq)']),
-    ...listar(c['Bolsistas do Ensino Médio (UFMS)']),
+  // Bolsistas de Ensino Medio, nominais, com a agencia que o documento informa.
+  // Publicados mediante autorizacao da coordenacao; os mesmos nomes constam das
+  // portarias do Boletim Oficial da UFMS ja linkadas em cada registro.
+  const bolsistasEM = [
+    ...listar(c['Bolsista do Ensino Médio']).map((nome) => ({ nome, fomento: null })),
+    ...listar(c['Bolsistas do Ensino Médio (CNPq)']).map((nome) => ({ nome, fomento: 'CNPq' })),
+    ...listar(c['Bolsistas do Ensino Médio (UFMS)']).map((nome) => ({ nome, fomento: 'UFMS' })),
   ];
 
   const bolsistas = [...listar(c['Discente']), ...listar(c['Bolsista'])];
@@ -132,7 +133,7 @@ const registros = doc.map((r, i) => {
     agencias: extrairAgencias(fomento),
     valor: extrairValor(fomento),
     bolsistas,
-    bolsistasEM: nomesEM.length,
+    bolsistasEM,
     equipe,
     parcerias: [...listar(c['Parcerias']), ...listar(c['Parceria'])],
     vinculadoA: c['Projeto de pesquisa vinculado'] || null,
@@ -144,8 +145,9 @@ const registros = doc.map((r, i) => {
 const ts = `// GERADO a partir do .docx "Projetos_Carlos_Eduardo_da_Costa_Campos.docx"
 // enviado pela coordenacao. Nao editar a mao: regerar a partir do documento.
 //
-// Os nomes dos bolsistas de Ensino Medio foram deliberadamente OMITIDOS
-// (sao menores de idade). O campo bolsistasEM guarda apenas a contagem.
+// Os bolsistas de Ensino Medio sao publicados nominalmente mediante
+// autorizacao da coordenacao. Os mesmos nomes constam das portarias do
+// Boletim Oficial da UFMS linkadas em cada registro.
 
 export type Situacao = "andamento" | "concluido" | "outro";
 export type Grupo = "pesquisa-extensao" | "bolsas" | "eventos-cursos" | "premios";
@@ -166,7 +168,7 @@ export type Registro = {
   agencias: string[];
   valor: string | null;
   bolsistas: string[];
-  bolsistasEM: number;
+  bolsistasEM: { nome: string; fomento: string | null }[];
   equipe: string[];
   parcerias: string[];
   vinculadoA: string | null;
@@ -189,7 +191,8 @@ console.log(
       comValor: registros.filter((r) => r.valor).length,
       semProtocolo: registros.filter((r) => !r.protocolo).length,
       idsDuplicados: registros.map((r) => r.id).filter((x, i, a) => a.indexOf(x) !== i),
-      registrosComBolsistaEM: registros.filter((r) => r.bolsistasEM > 0).map((r) => `${r.protocolo} (${r.bolsistasEM})`),
+      registrosComBolsistaEM: registros.filter((r) => r.bolsistasEM.length > 0).map((r) => `${r.protocolo} (${r.bolsistasEM.length})`),
+      nomesEMPublicados: registros.reduce((s, r) => s + r.bolsistasEM.length, 0),
       totalLinks: registros.reduce((s, r) => s + r.links.length, 0),
       andamento: registros.filter((r) => r.situacao === 'andamento').length,
     },

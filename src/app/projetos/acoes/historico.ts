@@ -11,7 +11,7 @@ const base = {
   origem: "site" as const,
   coordenacao: null,
   valor: null,
-  bolsistasEM: 0,
+  bolsistasEM: [] as { nome: string; fomento: string | null }[],
   equipe: [] as string[],
   parcerias: [] as string[],
   vinculadoA: null,

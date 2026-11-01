@@ -1,8 +1,9 @@
 // GERADO a partir do .docx "Projetos_Carlos_Eduardo_da_Costa_Campos.docx"
 // enviado pela coordenacao. Nao editar a mao: regerar a partir do documento.
 //
-// Os nomes dos bolsistas de Ensino Medio foram deliberadamente OMITIDOS
-// (sao menores de idade). O campo bolsistasEM guarda apenas a contagem.
+// Os bolsistas de Ensino Medio sao publicados nominalmente mediante
+// autorizacao da coordenacao. Os mesmos nomes constam das portarias do
+// Boletim Oficial da UFMS linkadas em cada registro.
 
 export type Situacao = "andamento" | "concluido" | "outro";
 export type Grupo = "pesquisa-extensao" | "bolsas" | "eventos-cursos" | "premios";
@@ -23,7 +24,7 @@ export type Registro = {
   agencias: string[];
   valor: string | null;
   bolsistas: string[];
-  bolsistasEM: number;
+  bolsistasEM: { nome: string; fomento: string | null }[];
   equipe: string[];
   parcerias: string[];
   vinculadoA: string | null;
@@ -51,7 +52,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 39.600,00",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -87,7 +88,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Pedro Paulo Pereira Lacerda – Extensão e Inovação Tecnológica EXT-A, junho de 2026 a janeiro de 2028 (20 × R$ 700,00 = R$ 14.000,00)"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Guilherme Vieira Poiati",
@@ -124,7 +125,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 2.800,00",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Eduardo Tomazini de Andrade João"
     ],
@@ -156,7 +157,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 2.100,00",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Henrique Borge Figueiró"
     ],
@@ -188,7 +189,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.800,00",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Cauã Martins Malafaia"
     ],
@@ -222,7 +223,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "João Guilherme Poiati"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -254,7 +255,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Alexandre Araujo Meiado de Souza"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": "As moedas romanas do Museu Histórico Nacional (Parte 2) (YTGRE.171225)",
@@ -286,7 +287,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Anna Vitória Ghizarde Barbosa"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": "Centro de Estudos Arqueológicos e Tecnológicos de Mato Grosso do Sul (CEAT-MS) (NU8YY.250326)",
@@ -318,7 +319,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Natália de Souza Varone"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": "As moedas Júlio-Claudianas do Museu Histórico Nacional (NL1K0.250522)",
@@ -350,7 +351,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "João Gabriel da Silva Sanches"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": "As moedas Júlio-Claudianas do Museu Histórico Nacional (NL1K0.250522)",
@@ -382,7 +383,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "João Gabriel da Silva Sanches"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -414,7 +415,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Germano Torres Neto"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -446,7 +447,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Natália de Souza Varone"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -478,7 +479,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Vinícius Rotheman Felipe Ortega"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -510,7 +511,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Miguel Ângelo Oliveira de Almeida"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -542,7 +543,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "João Guilherme Vieira Poiati"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -574,7 +575,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Germano Torres Neto"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -606,7 +607,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Luis Miguel Pereira Lacerda"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -638,7 +639,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Leonardo Arguello Alves"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -670,7 +671,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Nelson Davi Sonoda Patelli"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": "Centro de Estudos Arqueológicos e Tecnológicos de Mato Grosso do Sul (CEAT-MS) (NU8YY.250326)",
@@ -702,7 +703,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Vinícius Rotheman Felipe Ortega"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": "As moedas Júlio-Claudianas do Museu Histórico Nacional (NL1K0.250522)",
@@ -732,7 +733,12 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.600,00",
     "bolsistas": [],
-    "bolsistasEM": 1,
+    "bolsistasEM": [
+      {
+        "nome": "Ana Luiza Bononi do Nascimento",
+        "fomento": null
+      }
+    ],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -767,7 +773,12 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.600,00",
     "bolsistas": [],
-    "bolsistasEM": 1,
+    "bolsistasEM": [
+      {
+        "nome": "Clara Araujo Fernandes",
+        "fomento": null
+      }
+    ],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -802,7 +813,12 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.600,00",
     "bolsistas": [],
-    "bolsistasEM": 1,
+    "bolsistasEM": [
+      {
+        "nome": "Karoline Esther Kurtz dos Santos",
+        "fomento": null
+      }
+    ],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -837,7 +853,12 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.600,00",
     "bolsistas": [],
-    "bolsistasEM": 1,
+    "bolsistasEM": [
+      {
+        "nome": "Ana Luiza Bononi do Nascimento",
+        "fomento": null
+      }
+    ],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -872,7 +893,12 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.600,00",
     "bolsistas": [],
-    "bolsistasEM": 1,
+    "bolsistasEM": [
+      {
+        "nome": "Janaina Gonzalez Gimenez",
+        "fomento": null
+      }
+    ],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -907,7 +933,12 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.600,00",
     "bolsistas": [],
-    "bolsistasEM": 1,
+    "bolsistasEM": [
+      {
+        "nome": "Carlos Eduardo de Campos Abreu",
+        "fomento": null
+      }
+    ],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -943,7 +974,40 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 28.800,00",
     "bolsistas": [],
-    "bolsistasEM": 8,
+    "bolsistasEM": [
+      {
+        "nome": "Dener Correa de Bessa",
+        "fomento": "CNPq"
+      },
+      {
+        "nome": "Mateus Santos Brandão",
+        "fomento": "CNPq"
+      },
+      {
+        "nome": "Thiago da Costa Faustino",
+        "fomento": "CNPq"
+      },
+      {
+        "nome": "Ana Laura Silva Lima",
+        "fomento": "UFMS"
+      },
+      {
+        "nome": "Ana Luíza Tábuas Oliveira",
+        "fomento": "UFMS"
+      },
+      {
+        "nome": "Emilly Platero Amorim",
+        "fomento": "UFMS"
+      },
+      {
+        "nome": "Glaisa Emylly Pereira da Costa",
+        "fomento": "UFMS"
+      },
+      {
+        "nome": "Ryan da Silva Lima",
+        "fomento": "UFMS"
+      }
+    ],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -978,7 +1042,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 4.999,00",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Guilherme Vieira Poiati",
@@ -1021,7 +1085,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Miguel Ângelo Oliveira de Almeida (Agosto a Novembro de 2024)"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -1057,7 +1121,7 @@ export const registrosDoc: Registro[] = [
     "bolsistas": [
       "Lara Karinina Viana de Almeida"
     ],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -1091,7 +1155,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 75.755,80",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "João Guilherme Vieira Poiati"
     ],
@@ -1128,7 +1192,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.664,65",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -1167,7 +1231,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": "R$ 3.800,00",
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Cauã Martins Malafaia (2025)",
       "Eduardo de Souza Santos (2025)",
@@ -1205,7 +1269,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [
       "MAE/USP",
@@ -1240,7 +1304,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Guilherme Vieira Poiati",
@@ -1279,7 +1343,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Guilherme Vieira Poiati",
@@ -1324,7 +1388,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Guilherme Vieira Poiati",
@@ -1360,7 +1424,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "João Guilherme Vieira Poiati",
       "Luis Miguel Pereira Lacerda",
@@ -1398,7 +1462,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Guilherme Vieira Poiati",
@@ -1434,7 +1498,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Gabriel da Silva Sanches",
@@ -1476,7 +1540,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Cauã Martins Malafaia",
       "Germano Torres Neto",
@@ -1518,7 +1582,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Gabriel da Silva Sanches",
@@ -1558,7 +1622,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Cauã Martins Malafaia",
       "Germano Torres Neto",
@@ -1597,7 +1661,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Eduardo de Souza Santos",
       "Germano Torres Neto",
@@ -1641,7 +1705,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "João Gabriel da Silva Sanches",
@@ -1679,7 +1743,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -1707,7 +1771,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [
       "Germano Torres Neto",
       "Pietra Ida Leone Sol"
@@ -1738,7 +1802,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -1790,7 +1854,7 @@ export const registrosDoc: Registro[] = [
     ],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,
@@ -1827,7 +1891,7 @@ export const registrosDoc: Registro[] = [
     "agencias": [],
     "valor": null,
     "bolsistas": [],
-    "bolsistasEM": 0,
+    "bolsistasEM": [],
     "equipe": [],
     "parcerias": [],
     "vinculadoA": null,

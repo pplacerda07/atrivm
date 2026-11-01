@@ -28,6 +28,9 @@ documento NAO e superconjunto do site.
 
 ## Bolsistas de Ensino Medio
 
-Os nomes sao deliberadamente omitidos (menores de idade); o gerador guarda
-so a contagem em `bolsistasEM`. Para publicar nomes, e preciso autorizacao
-da coordenacao — e ai mudar `gerar.js`, nao o arquivo gerado.
+Publicados nominalmente, com a agencia de fomento de cada um, mediante
+autorizacao da coordenacao. Os mesmos nomes constam das portarias do
+Boletim Oficial da UFMS que cada registro ja linka.
+
+Se em algum momento for preciso despublicar, mexa em `gerar.js` (o campo
+`bolsistasEM`) e regere — nunca edite o arquivo gerado a mao.

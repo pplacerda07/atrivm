@@ -66,7 +66,7 @@ const corTipo: Record<string, string> = {
 
 const agencias = [...new Set(registros.flatMap((r) => r.agencias))].sort();
 const vigentes = registros.filter((r) => r.situacao === "andamento").length;
-const comBolsista = registros.filter((r) => r.bolsistas.length > 0 || r.bolsistasEM > 0).length;
+const comBolsista = registros.filter((r) => r.bolsistas.length > 0 || r.bolsistasEM.length > 0).length;
 
 const rotuloEstilo = {
   fontSize: "0.68rem",
@@ -150,10 +150,11 @@ function Cartao({ r }: { r: Registro }) {
               <strong>{r.bolsistas.length > 1 ? "Bolsistas" : "Bolsista"}:</strong> {r.bolsistas.join("; ")}
             </>
           )}
-          {r.bolsistasEM > 0 && (
+          {r.bolsistasEM.length > 0 && (
             <>
               {" · "}
-              {r.bolsistasEM} {r.bolsistasEM > 1 ? "bolsistas" : "bolsista"} do Ensino Médio
+              <strong>{r.bolsistasEM.length > 1 ? "Bolsistas do Ensino Médio" : "Bolsista do Ensino Médio"}:</strong>{" "}
+              {r.bolsistasEM.map((b) => (b.fomento ? `${b.nome} (${b.fomento})` : b.nome)).join("; ")}
             </>
           )}
         </p>
