@@ -26,6 +26,7 @@ const series: Serie[] = [
       { title: "Segundo Triunvirato", link: "https://www.instagram.com/reel/C_gxa00pWFE/", platform: "instagram" },
       { title: "A legitimação do poder de Augusto através do signo de capricórnio", link: "https://www.instagram.com/reel/DC1FM76OL0S/", platform: "instagram" },
       { title: "Principado de Augusto e o culto de Marte", link: "https://www.instagram.com/reel/DYri-rap08e/", platform: "instagram" },
+      { title: "Augusto divinizado e o altar da Ara Providentiae Augusti", link: "https://www.instagram.com/reel/DeJ2fKDJwka/", platform: "instagram" },
     ],
   },
   {
